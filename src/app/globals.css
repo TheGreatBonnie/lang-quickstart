@@ -1,0 +1,122 @@
+@import "tailwindcss";
+
+:root {
+  --background: #ffffff;
+  --foreground: #171717;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0a0a0a;
+    --foreground: #ededed;
+  }
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+body,
+html {
+  height: 100%;
+}
+
+/* CopilotChat V2 Dark Theme Styling */
+
+/* Main chat container - target specific CopilotKit classes */
+[class*="copilotKitChat"] {
+  background: #111827 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  height: 100% !important;
+}
+
+/* Messages area */
+[class*="copilotKitMessages"] {
+  background: #111827 !important;
+  padding: 1rem !important;
+  flex: 1 !important;
+  overflow-y: auto !important;
+}
+
+/* User messages */
+[class*="copilotKitUserMessage"] {
+  background: #4f46e5 !important;
+  color: #ffffff !important;
+  border-radius: 0.75rem !important;
+  padding: 0.75rem 1rem !important;
+  margin: 0.5rem 0 !important;
+}
+
+/* Assistant messages */
+[class*="copilotKitAssistantMessage"] {
+  background: #1f2937 !important;
+  color: #ffffff !important;
+  border-radius: 0.75rem !important;
+  padding: 0.75rem 1rem !important;
+  margin: 0.5rem 0 !important;
+}
+
+/* Input area - ensure it's visible at the bottom with enhanced styling */
+[class*="copilotKitInput"] {
+  background: #1f2937 !important;
+  border-top: 1px solid #374151 !important;
+  padding: 1rem 0 !important;
+  margin-top: auto !important;
+  position: sticky !important;
+  bottom: 0 !important;
+  z-index: 10 !important;
+  width: 100% !important;
+  box-shadow: 0 -4px 6px -1px rgba(0, 0, 0, 0.1),
+    0 -2px 4px -1px rgba(0, 0, 0, 0.06) !important;
+}
+
+/* Ensure inner grid container spans full width */
+[class*="copilotKitInput"] > div[data-layout],
+[class*="copilotKitInput"] > div[class*="flex-col"] {
+  width: 100% !important;
+  padding-left: 1rem !important;
+  padding-right: 1rem !important;
+}
+
+/* Input textarea/field - enhanced styling */
+[class*="copilotKitInput"] textarea,
+[class*="copilotKitInput"] input {
+  background: #374151 !important;
+  color: #ffffff !important;
+  border: 1px solid #4b5563 !important;
+  border-radius: 0.5rem !important;
+  box-shadow: inset 0 2px 4px 0 rgba(0, 0, 0, 0.1) !important;
+  transition: border-color 0.2s, box-shadow 0.2s !important;
+}
+
+[class*="copilotKitInput"] textarea:focus,
+[class*="copilotKitInput"] input:focus {
+  border-color: #6366f1 !important;
+  box-shadow: inset 0 2px 4px 0 rgba(0, 0, 0, 0.1),
+    0 0 0 3px rgba(99, 102, 241, 0.1) !important;
+}
+
+/* Header - hidden since we have our own */
+[class*="copilotKitHeader"] {
+  display: none !important;
+}
+
+/* Suggestions */
+[class*="copilotKitSuggestion"] {
+  background: #374151 !important;
+  color: #ffffff !important;
+  border-radius: 0.5rem !important;
+  border: 1px solid #4b5563 !important;
+}
+
+/* Copy buttons and other icons */
+[class*="copilotKit"] button {
+  color: #9ca3af !important;
+}
+
+[class*="copilotKit"] button:hover {
+  color: #ffffff !important;
+}
